@@ -114,8 +114,8 @@ Blog-astro\
 
 | 文件 | 作用 |
 | --- | --- |
-| `BaseHead.astro` | `<head>` 里的公共内容：字符集、视口、标题、描述、favicon、canonical、Open Graph 等 SEO 信息 |
-| `Header.astro` | 页面顶栏导航：站名 + 首页 / 博客 / 关于 |
+| `BaseHead.astro` | `<head>` 里的公共内容：字符集、视口、标题、描述、favicon、canonical、Open Graph 等 SEO 信息；包含一段内联脚本，在页面绘制前读取主题偏好并设置 `data-theme` |
+| `Header.astro` | 页面顶栏导航（首页 / 博客 / 关于）+ 右上角的日夜模式切换按钮与点击脚本 |
 | `HeaderLink.astro` | 顶栏的单个链接组件，当前页高亮 |
 | `Footer.astro` | 页脚，只显示 `© 年份 站点名` |
 | `FormattedDate.astro` | 把日期显示成统一格式，供列表页使用 |
@@ -124,7 +124,7 @@ Blog-astro\
 
 | 文件 | 作用 |
 | --- | --- |
-| `src\styles\global.css` | 全局样式。第 8–17 行定义主题变量：`--accent`、`--accent-dark`、`--black`、`--gray` 等，改配色改这里 |
+| `src\styles\global.css` | 全局样式。`:root` 定义白天主题变量，`html[data-theme='dark']` 定义黑夜主题变量；`--accent` 为主色，`--surface` 为卡片和顶栏底色，切换按钮样式也在文件开头 |
 | `src\assets\fonts\atkinson-regular.woff` | Atkinson 常规体字体文件，在 `astro.config.mjs` 里注册 |
 | `src\assets\fonts\atkinson-bold.woff` | Atkinson 粗体字体文件 |
 | `src\assets\blog-placeholder-1.jpg` | 默认分享图（Open Graph），被 `src\components\BaseHead.astro` 引用；文章没有封面图时用它 |
@@ -146,7 +146,9 @@ Blog-astro\
 | --- | --- |
 | 站点名称和描述 | `src\consts.ts` |
 | 正式域名（影响 sitemap、RSS） | `astro.config.mjs` 的 `site` |
-| 主色 | `src\styles\global.css` 的 `--accent` 与 `--accent-dark` |
+| 主色 | `src\styles\global.css` 的 `--accent`（黑夜主题在 `html[data-theme='dark']` 里也有一个） |
+| 日夜模式配色 | `src\styles\global.css` 的 `html[data-theme='dark']` 变量块 |
+| 日夜切换按钮 | `src\components\Header.astro` 的 `#theme-toggle` |
 | 顶栏导航 | `src\components\Header.astro` |
 | 页脚文字 | `src\components\Footer.astro` |
 | 首页内容 | `src\pages\index.astro` |
@@ -172,6 +174,7 @@ Blog-astro\
 2. 关于页 `src/pages/about.astro` 目前只有一句占位文字，等待填写个人介绍。
 3. 模板自带的 5 篇占位文章、占位配图、顶栏社交图标、页脚占位署名均已删除。
 4. 推送 `main` 后 Cloudflare 会自动构建部署，通常 1 分钟左右生效。
+5. 日夜模式：首次访问跟随系统的深浅色偏好；点右上角按钮后手动切换，选择保存在浏览器 `localStorage` 的 `theme` 键里，换设备不共享。想恢复跟随系统，清除该站点数据即可。
 
 ## Credit
 
