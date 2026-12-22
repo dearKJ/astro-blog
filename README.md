@@ -124,7 +124,7 @@ Blog-astro\
 
 | 文件 | 作用 |
 | --- | --- |
-| `src\styles\global.css` | 全局样式。`:root` 定义白天主题变量，`html[data-theme='dark']` 定义黑夜主题变量；`--accent` 为主色，`--surface` 为卡片和顶栏底色，切换按钮样式也在文件开头 |
+| `src\styles\global.css` | 全局样式。`:root` 定义白天主题（暖纸底配赭石色），`html[data-theme='dark']` 定义黑夜主题（炭墨底配杏色）。常用变量：`--bg` 页面底色、`--surface` 卡片和顶栏底色、`--accent` 链接强调色、`--accent-dark` 悬停色、`--accent-soft` 选区色、`--gray` 系列文字与边框色 |
 | `src\assets\fonts\atkinson-regular.woff` | Atkinson 常规体字体文件，在 `astro.config.mjs` 里注册 |
 | `src\assets\fonts\atkinson-bold.woff` | Atkinson 粗体字体文件 |
 | `src\assets\blog-placeholder-1.jpg` | 默认分享图（Open Graph），被 `src\components\BaseHead.astro` 引用；文章没有封面图时用它 |
@@ -146,8 +146,8 @@ Blog-astro\
 | --- | --- |
 | 站点名称和描述 | `src\consts.ts` |
 | 正式域名（影响 sitemap、RSS） | `astro.config.mjs` 的 `site` |
-| 主色 | `src\styles\global.css` 的 `--accent`（黑夜主题在 `html[data-theme='dark']` 里也有一个） |
-| 日夜模式配色 | `src\styles\global.css` 的 `html[data-theme='dark']` 变量块 |
+| 主色 | `src\styles\global.css` 的 `--accent`（白天在 `:root`，黑夜在 `html[data-theme='dark']`，两处都要改） |
+| 日夜模式配色 | `src\styles\global.css` 的 `:root` 与 `html[data-theme='dark']` 变量块；`--bg` 是页面底色，改它整站背景生效 |
 | 日夜切换按钮 | `src\components\Header.astro` 的 `#theme-toggle` |
 | 顶栏导航 | `src\components\Header.astro` |
 | 页脚文字 | `src\components\Footer.astro` |
