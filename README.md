@@ -84,15 +84,13 @@ Blog-astro\
 
 ### 5.2 文章目录 `src\content\blog\`
 
-现在有 5 篇模板占位文章，正式使用前请删除或改写：
+目前只有一篇文章：
 
 | 文件 | 内容 |
 | --- | --- |
-| `first-post.md` | 示例文章一，带封面图字段示例 |
-| `second-post.md` | 示例文章二 |
-| `third-post.md` | 示例文章三 |
-| `markdown-style-guide.md` | Markdown 写法示例 |
-| `using-mdx.mdx` | MDX 写法示例，可在文章里写组件 |
+| `review-prompt-template.md` | 《复盘提示词模板》，来自本地笔记 `01-复盘.md` |
+
+以后你自己写的文章也放进这个目录。模板自带的 5 篇英文占位文章已删除。
 
 文章文件名就是网址：`src/content/blog/hello-astro.md` 对应 `/blog/hello-astro/`。
 
@@ -103,7 +101,7 @@ Blog-astro\
 | `index.astro` | `/` | 首页。目前显示模板欢迎文案，可改成你的简介或文章列表 |
 | `blog\index.astro` | `/blog/` | 文章列表页。用 `getCollection('blog')` 取出全部文章，按 `pubDate` 倒序排列；第一篇显示为大卡片，其余两列排布 |
 | `blog\[...slug].astro` | `/blog/文章名/` | 文章详情页。用 `getStaticPaths` 在构建时为每篇文章生成一个页面，并套用 `BlogPost.astro` 布局 |
-| `about.astro` | `/about/` | 关于页，目前是模板默认内容 |
+| `about.astro` | `/about/` | 关于页，目前只有一句占位文字，等你写自我介绍 |
 | `rss.xml.js` | `/rss.xml` | 生成 RSS 订阅源，条目标题和描述来自 `consts.ts` |
 
 ### 5.4 布局 `src\layouts\`
@@ -117,9 +115,9 @@ Blog-astro\
 | 文件 | 作用 |
 | --- | --- |
 | `BaseHead.astro` | `<head>` 里的公共内容：字符集、视口、标题、描述、favicon、canonical、Open Graph 等 SEO 信息 |
-| `Header.astro` | 页面顶栏导航，包含站名和导航链接 |
+| `Header.astro` | 页面顶栏导航：站名 + 首页 / 博客 / 关于 |
 | `HeaderLink.astro` | 顶栏的单个链接组件，当前页高亮 |
-| `Footer.astro` | 页脚，显示版权信息 |
+| `Footer.astro` | 页脚，只显示 `© 年份 站点名` |
 | `FormattedDate.astro` | 把日期显示成统一格式，供列表页使用 |
 
 ### 5.6 资源与样式
@@ -129,8 +127,7 @@ Blog-astro\
 | `src\styles\global.css` | 全局样式。第 8–17 行定义主题变量：`--accent`、`--accent-dark`、`--black`、`--gray` 等，改配色改这里 |
 | `src\assets\fonts\atkinson-regular.woff` | Atkinson 常规体字体文件，在 `astro.config.mjs` 里注册 |
 | `src\assets\fonts\atkinson-bold.woff` | Atkinson 粗体字体文件 |
-| `src\assets\blog-placeholder-1.jpg` 到 `-5.jpg` | 示例封面图，对应占位文章 |
-| `src\assets\blog-placeholder-about.jpg` | 示例关于页配图 |
+| `src\assets\blog-placeholder-1.jpg` | 默认分享图（Open Graph），被 `src\components\BaseHead.astro` 引用；文章没有封面图时用它 |
 
 `src\assets\` 里的图片会被 Astro 处理并优化后输出。`public\` 里的文件则原样复制，不做处理。
 
@@ -171,10 +168,10 @@ Blog-astro\
 
 ## 9. 待办与注意事项
 
-1. `astro.config.mjs` 的 `site` 仍是 `https://example.com`。请改成正式域名，否则 sitemap 和 RSS 里的链接是错的。
-2. 5 篇占位文章建议删除或替换成自己的文章。
-3. Cloudflare 面板当前显示“已手动部署”。推送代码后需要到面板点部署，或者把构建触发方式改为自动。
-4. 推送代码需要 GitHub 认证。当前 `origin` 是 HTTPS 地址，首次推送会要求登录。
+1. `astro.config.mjs` 的 `site` 已改为 `https://astro-blog.ouyang1017005032.workers.dev`。以后绑定自定义域名时记得同步修改。
+2. 关于页 `src/pages/about.astro` 目前只有一句占位文字，等待填写个人介绍。
+3. 模板自带的 5 篇占位文章、占位配图、顶栏社交图标、页脚占位署名均已删除。
+4. 推送 `main` 后 Cloudflare 会自动构建部署，通常 1 分钟左右生效。
 
 ## Credit
 
